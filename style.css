@@ -1,0 +1,91 @@
+/* page background */
+body {
+  background: #222 url('textures/wood.jpg') center/cover no-repeat;
+  color: #eee;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* center section vertically */
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* status bar */
+.status-bar {
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+/* game container */
+.game-container {
+  max-width: 360px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+
+/* 3×3 grid */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 4px;
+  background: #444;
+  padding: 4px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* each cell */
+.cell {
+  background: #fafafa;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, background 0.2s ease;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.cell:hover { background: #fff; transform: scale(1.02); }
+.cell:active { transform: scale(0.98); }
+
+/* X & O colors */
+.cell.x { color: #e84393; }
+.cell.o { color: #00b894; }
+
+/* leaderboard styling */
+#leaderboard {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  max-width: 160px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  color: #333;
+  opacity: 0.9;
+  z-index: 5;
+}
+#leaderboard .title { color: #2d3436; }
+#leaderboard ol { padding-left: 1.2em; }
+#leaderboard li { margin-bottom: 0.3em; }
+
+/* Ensure lobby buttons sit above leaderboard */
+.hero-body .buttons { z-index: 10; position: relative; }
+
+/* Modal tweaks */
+.modal-card-body { padding: 1rem 2rem; }
+.modal-card-foot { justify-content: flex-end; }
